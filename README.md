@@ -8,7 +8,15 @@ Official implementation of **LACo** for reference-based line art colorization.
 pip install -r requirements.txt
 ```
 
-- Put the Stable Diffusion 2.1 weights (diffusers format) in `stablediffusion-2-1/`.
+- Put the Stable Diffusion 2.1 weights (diffusers format) in `stablediffusion-2-1/`. Use the 768 model [stabilityai/stable-diffusion-2-1](https://modelscope.cn/models/stabilityai/stable-diffusion-2-1).
+
+  ```bash
+  pip install modelscope
+  modelscope download --model stabilityai/stable-diffusion-2-1 \
+    --local_dir ./stablediffusion-2-1 \
+    --exclude "*.ckpt" "v2-1_768*" "*.bin" "*fp16*"
+  ```
+  
 - DINOv2 (ViT-L/14) is downloaded automatically via `torch.hub` on first run.
 
 ## Data

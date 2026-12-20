@@ -15,6 +15,10 @@ class FusedDINOSDModel(nn.Module):
                  sd_id='stablediffusion-2-1'):
         super(FusedDINOSDModel, self).__init__()
 
+        # Optional: override the Stable Diffusion weights path via config['sd_id'];
+        # falls back to the default 'stablediffusion-2-1' when not set.
+        sd_id = config.get("sd_id", sd_id)
+
         self.dino_model = DINOModel(config)
         self.sd_model = DiftModel_aggregation(sd_id=sd_id)
         self.feats_dim = config["feats_dim"]
